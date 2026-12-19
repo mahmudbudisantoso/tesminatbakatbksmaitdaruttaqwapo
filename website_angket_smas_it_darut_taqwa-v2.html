@@ -170,6 +170,22 @@
     background: #fcfdfd;
     cursor: pointer;
   }
+  .option-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 8px 12px;
+  }
+  .option-grid label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 7px 8px;
+    border: 1px solid #e5e7eb;
+    border-radius: 5px;
+    background: #fcfdfd;
+    cursor: pointer;
+  }
+  .option-grid input { margin-top: 3px; }
   .btn {
     border: none;
     border-radius: 6px;
@@ -344,13 +360,13 @@
           <label class="field">Nama Lengkap * <input type="text" id="nama" required placeholder="Contoh: Ahmad Fauzan"></label>
           <label class="field">Kelas * <input type="text" id="kelas" required placeholder="Contoh: XII-IPA 1"></label>
           <label class="field">NISN <input type="text" id="nisn" placeholder="Nomor Induk Siswa Nasional"></label>
+          <label class="field">Tanggal Isi <input type="text" id="tanggalIsi" placeholder="Contoh: 19 Desember 2026"></label>
+          <label class="field">No. HP / WA <input type="text" id="wa" placeholder="Contoh: 0812xxxxxxxx"></label>
           <label class="field">Jenis Kelamin
             <select id="jk"><option value="L">Laki-laki</option><option value="P">Perempuan</option></select>
           </label>
           <label class="field">Usia (Tahun) <input type="number" id="usia" min="14" max="22" value="17"></label>
           <label class="field">Cita-cita Awal <input type="text" id="citacita" placeholder="Contoh: Pengusaha / Dokter"></label>
-          <label class="field">Rata-rata Rapor Terakhir <input type="number" id="rapor" step="0.1" min="0" max="100" placeholder="Contoh: 88.5"></label>
-          <label class="field">Mapel Paling Dihindari <input type="text" id="mapelHindar" placeholder="Contoh: Kimia"></label>
         </div>
       </div>
 
@@ -358,6 +374,16 @@
         <h2>BAGIAN A. MINAT &amp; AKTIVITAS (12 Rumpun Jurusan)</h2>
         <p class="hint">1 = Sangat Tidak Suka • 2 = Kurang Suka • 3 = Netral • 4 = Suka • 5 = Sangat Suka</p>
         <div class="table-wrap"><table id="tbl-minat"></table></div>
+      </div>
+
+      <div class="card">
+        <h2>BAGIAN B. AKADEMIK &amp; CARA BELAJAR</h2>
+        <p class="hint">Centang tepat 3 mata pelajaran yang paling kamu sukai atau kuasai.</p>
+        <div class="chk-grid" id="mapel-container"></div>
+        <div class="grid-2" style="margin-top:12px;">
+          <label class="field">Pelajaran paling ingin dihindari <input type="text" id="mapelHindar" placeholder="Contoh: Kimia"></label>
+          <label class="field">Nilai rata-rata rapor terakhir <input type="number" id="rapor" step="0.1" min="0" max="100" placeholder="Contoh: 88.5"></label>
+        </div>
       </div>
 
       <div class="card">
@@ -370,12 +396,20 @@
         <h2>BAGIAN D. KEPRIBADIAN KARIER HOLLAND (RIASEC)</h2>
         <p class="hint">Nilai kesesuaian ciri kepribadian berikut dengan dirimu (Skala 1–5).</p>
         <div class="table-wrap"><table id="tbl-holland"></table></div>
+        <h2 style="margin-top:16px;">D.2 Lima Dimensi Perilaku Kerja</h2>
+        <div class="table-wrap"><table id="tbl-dimensi"></table></div>
       </div>
 
       <div class="card">
         <h2>BAGIAN E. RENCANA KARIER SETELAH LULUS (7 Jalur)</h2>
         <p class="hint">Seberapa sesuai jalur karier berikut dengan tujuan hidupmu (Skala 1–5).</p>
         <div class="table-wrap"><table id="tbl-karier"></table></div>
+      </div>
+
+      <div class="card">
+        <h2>BAGIAN F. SITUASI NYATA &amp; OBSERVASI KHUSUS</h2>
+        <p class="hint">Pilih satu jawaban pada setiap situasi yang paling menggambarkan dirimu saat ini.</p>
+        <div id="situasi-container"></div>
       </div>
 
       <div class="card">
@@ -405,6 +439,12 @@
             </select>
           </label>
           <label class="field">Catatan Kesehatan Khusus <input type="text" id="kesehatan" placeholder="Misal: Tidak ada / Buta warna parsial"></label>
+          <label class="field">Jurusan yang diarahkan orang tua <input type="text" id="jurusanOrtu" placeholder="Kosongkan jika tidak ada arahan"></label>
+        </div>
+        <div class="option-grid" style="margin-top:12px;">
+          <label><input type="checkbox" name="rencanaBiaya" value="Kuliah luar negeri"> Tertarik kuliah di luar negeri (butuh persiapan bahasa/beasiswa)</label>
+          <label><input type="checkbox" name="rencanaBiaya" value="Ingin cepat bekerja"> Ingin cepat bekerja (pertimbangkan D3/D4 Vokasi)</label>
+          <label><input type="checkbox" name="rencanaBiaya" value="Info beasiswa"> Membutuhkan informasi beasiswa (KIP Kuliah / Unggulan / Zakat / Prestasi Tahfidz)</label>
         </div>
       </div>
 
@@ -418,6 +458,33 @@
         <h2>BAGIAN I. PETA 34 BAKAT (Pilih 7 Bakat Utama)</h2>
         <p class="hint">Centang maksimal 7 bakat yang paling menggambarkan dirimu. Terpilih: <strong id="bakat-count">0</strong>/7</p>
         <div id="bakat34-container" class="chk-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2>BAGIAN J. RENCANA SETELAH LULUS SMA &amp; JALUR STUDI</h2>
+        <div class="option-grid">
+          <label><input type="radio" name="rencanaLulus" value="Kuliah di Dalam Negeri" checked> Kuliah di Dalam Negeri</label>
+          <label><input type="radio" name="rencanaLulus" value="Kuliah di Luar Negeri"> Kuliah di Luar Negeri</label>
+          <label><input type="radio" name="rencanaLulus" value="Sekolah Kedinasan / TNI / Kepolisian / CPNS"> Sekolah Kedinasan / TNI / Kepolisian / CPNS</label>
+          <label><input type="radio" name="rencanaLulus" value="Gap Year"> Gap Year (persiapan studi / kursus / bekerja)</label>
+          <label><input type="radio" name="rencanaLulus" value="Lainnya"> Lainnya</label>
+        </div>
+        <label class="field" style="margin-top:10px;">Jika memilih “Lainnya”, sebutkan <input type="text" id="rencanaLainnya" placeholder="Tuliskan rencana lain"></label>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <label class="field">Pilihan 1 — Universitas <input type="text" id="univ1" placeholder="Nama universitas"></label>
+          <label class="field">Pilihan 1 — Program Studi <input type="text" id="prodi1" placeholder="Program studi / jurusan"></label>
+          <label class="field">Pilihan 2 — Universitas <input type="text" id="univ2" placeholder="Nama universitas"></label>
+          <label class="field">Pilihan 2 — Program Studi <input type="text" id="prodi2" placeholder="Program studi / jurusan"></label>
+        </div>
+        <p class="hint" style="margin-top:12px;">Jalur tes masuk kuliah yang diminati:</p>
+        <div class="option-grid">
+          <label><input type="checkbox" name="jalurTes" value="SNBP"> SNBP (Jalur Prestasi)</label>
+          <label><input type="checkbox" name="jalurTes" value="SNBT"> SNBT (UTBK / Tes)</label>
+          <label><input type="checkbox" name="jalurTes" value="PTKIN"> PTKIN (SPAN-PTKIN / UM-PTKIN)</label>
+          <label><input type="checkbox" name="jalurTes" value="Lainnya"> Jalur Mandiri / Beasiswa Swasta / Tes Luar Negeri</label>
+        </div>
+        <label class="field" style="margin-top:8px;">Sebutkan jalur lain <input type="text" id="jalurTesLain" placeholder="Contoh: Beasiswa LPDP / SAT"></label>
       </div>
 
       <div class="card actions-bar">
@@ -515,6 +582,26 @@ const TALENT_ITEMS = [
   { id: "K4", name: "Kompetensi K4 — Manajemen diri, jadwal & belajar mandiri" },
   { id: "K5", name: "Kompetensi K5 — Kerja sama tim & organisasi" }
 ];
+const MAPEL = [
+  "Matematika / Kalkulus", "Ekonomi / Akuntansi", "Bahasa Indonesia", "PAI / Bahasa Arab",
+  "Fisika", "Sosiologi / Antropologi", "Bahasa Inggris", "Seni Budaya / Prakarya",
+  "Kimia / Biologi", "Sejarah / Geografi / PPKn", "Informatika / TIK", "PJOK / Olahraga"
+];
+const DIMENSI = [
+  { name: "Energi", kiri: "Introvert (Tenang / sendiri)", kanan: "Ekstrovert (Keramaian / interaksi)" },
+  { name: "Cara Kerja", kiri: "Terstruktur (Jadwal / aturan)", kanan: "Fleksibel (Spontan / adaptif)" },
+  { name: "Pengambilan Keputusan", kiri: "Logika (Data & fakta)", kanan: "Perasaan (Empati & nilai)" },
+  { name: "Sikap terhadap Risiko", kiri: "Hati-hati (Aman / terukur)", kanan: "Berani (Coba peluang baru)" },
+  { name: "Gaya Bekerja", kiri: "Mandiri (Fokus individu)", kanan: "Kolaboratif (Tim / komunitas)" }
+];
+const SITUASI = [
+  { q: "1. Sepuluh tahun lagi, kamu membayangkan dirimu sebagai...", options: ["Pengusaha / manajer", "Tenaga ahli / profesional", "Pendidik / ustadz(ah) / peneliti", "Dokter / relawan sosial", "Kreator / seniman / arsitek", "Pegawai pemerintahan / diplomat"] },
+  { q: "2. Pernyataan mana yang paling \"kamu banget\"?", options: ["Aku ingin membangun sesuatu yang menghasilkan.", "Aku ingin memahami cara kerja sesuatu secara mendalam.", "Aku ingin hidupku bermanfaat langsung bagi banyak orang.", "Aku ingin mengekspresikan ide dan kreativitasku secara bebas."] },
+  { q: "3. Kalau bisa magang sebulan penuh, kamu paling memilih di...", options: ["Bank atau perusahaan bisnis", "Perusahaan teknologi / startup", "Rumah sakit / klinik", "Studio kreatif / media", "Lembaga hukum / pemerintahan", "Pesantren / lembaga sosial / dakwah"] },
+  { q: "4. Apa arti sukses yang paling penting bagimu?", options: ["Mapan secara finansial", "Ahli & dihormati di bidangku", "Hidup berkah & bermanfaat", "Bebas waktu & berkarya"] },
+  { q: "5. Kalau melihat teman terluka atau sakit, reaksi pertamamu adalah...", options: ["Mengatur keadaan dan cepat mencari bantuan", "Langsung merawat & menenangkannya", "Menganalisis penyebab dan cara penanganan yang tepat", "Menemaninya sambil berdoa dan memberi semangat"] },
+  { q: "6. Seberapa yakin kamu dengan minat jurusanmu saat ini?", options: ["Sangat yakin", "Cukup yakin", "Masih ragu / bingung memilih", "Belum tahu sama sekali"] }
+];
 const BAKAT34 = [
   "Analis","Pengumpul Informasi","Ahli Strategi","Pembelajar","Penggagas Ide","Penelusur Konteks","Visioner","Pemikir Mendalam",
   "Pekerja Keras","Fokus","Penata","Disiplin","Pemulih","Bertanggung Jawab","Teliti","Adil","Berprinsip",
@@ -562,6 +649,30 @@ renderScaleTable("tbl-bakat", "bakat", KECERDASAN);
 renderScaleTable("tbl-holland", "hol", HOLLAND, true);
 renderScaleTable("tbl-karier", "kar", KARIER);
 renderScaleTable("tbl-talent", "tal", TALENT_ITEMS);
+
+document.getElementById("mapel-container").innerHTML = MAPEL.map(m =>
+  `<label><input type="checkbox" name="mapelSuka" value="${m}" onchange="limitMapel(this)"> ${m}</label>`
+).join("");
+
+function limitMapel(cb) {
+  const checked = document.querySelectorAll('input[name="mapelSuka"]:checked');
+  if (checked.length > 3) {
+    cb.checked = false;
+    showToast("Pilih tepat 3 mata pelajaran yang paling kamu sukai!");
+  }
+}
+
+const tblDimensi = document.getElementById("tbl-dimensi");
+tblDimensi.innerHTML = `<thead><tr><th class="left">Dimensi</th><th>Kutub Kiri (1)</th><th>Skala Posisi</th><th>Kutub Kanan (5)</th></tr></thead><tbody>` +
+  DIMENSI.map((d, i) => `<tr><td><strong>${d.name}</strong></td><td>${d.kiri}</td><td><div class="scale-group">${[1,2,3,4,5].map(v =>
+    `<label><input type="radio" name="dimensi_${i}" value="${v}" ${v===3?'checked':''} required><span>${v}</span></label>`
+  ).join("")}</div></td><td>${d.kanan}</td></tr>`).join("") + `</tbody>`;
+
+document.getElementById("situasi-container").innerHTML = SITUASI.map((s, i) =>
+  `<div style="margin-bottom:14px;"><strong style="display:block;margin-bottom:6px;">${s.q}</strong><div class="option-grid">${s.options.map((o, j) =>
+    `<label><input type="radio" name="situasi_${i}" value="${o}" ${j===0?'checked':''} required> ${o}</label>`
+  ).join("")}</div></div>`
+).join("");
 
 const b34 = document.getElementById("bakat34-container");
 b34.innerHTML = BAKAT34.map(b => `<label><input type="checkbox" name="bakat34" value="${b}" onchange="limitBakat(this)"> ${b}</label>`).join("");
@@ -619,13 +730,28 @@ function switchTab(name, btn) {
 
 document.getElementById("angket-form").addEventListener("submit", function(e) {
   e.preventDefault();
+  const mapelSuka = Array.from(document.querySelectorAll('input[name="mapelSuka"]:checked')).map(x => x.value);
+  const bakat34 = Array.from(document.querySelectorAll('input[name="bakat34"]:checked')).map(x => x.value);
+  if (mapelSuka.length !== 3) {
+    showToast("Pilih tepat 3 mata pelajaran pada Bagian B.");
+    document.getElementById("mapel-container").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  if (bakat34.length !== 7) {
+    showToast("Pilih tepat 7 bakat utama pada Bagian I.");
+    document.getElementById("bakat34-container").scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
   const readRadios = (prefix, len) => Array.from({length: len}, (_, i) => Number(document.querySelector(`input[name="${prefix}_${i}"]:checked`).value));
   const minat = readRadios("minat", RUMPUN.length);
   const bakat = readRadios("bakat", KECERDASAN.length);
   const hol = readRadios("hol", HOLLAND.length);
   const kar = readRadios("kar", KARIER.length);
   const tal = readRadios("tal", TALENT_ITEMS.length);
-  const bakat34 = Array.from(document.querySelectorAll('input[name="bakat34"]:checked')).map(x => x.value);
+  const dimensi = readRadios("dimensi", DIMENSI.length);
+  const situasi = SITUASI.map((_, i) => document.querySelector(`input[name="situasi_${i}"]:checked`)?.value || "");
+  const rencanaBiaya = Array.from(document.querySelectorAll('input[name="rencanaBiaya"]:checked')).map(x => x.value);
+  const jalurTes = Array.from(document.querySelectorAll('input[name="jalurTes"]:checked')).map(x => x.value);
 
   const avgK = (tal[2]+tal[3]+tal[4]+tal[5]+tal[6]) / 5;
   const pCode = levelCode(tal[0]);
@@ -645,16 +771,29 @@ document.getElementById("angket-form").addEventListener("submit", function(e) {
     nama: document.getElementById("nama").value.trim(),
     kelas: document.getElementById("kelas").value.trim(),
     nisn: document.getElementById("nisn").value.trim(),
+    tanggalIsi: document.getElementById("tanggalIsi").value.trim(),
+    wa: document.getElementById("wa").value.trim(),
     jk: document.getElementById("jk").value,
     usia: document.getElementById("usia").value,
     citacita: document.getElementById("citacita").value.trim(),
     rapor: document.getElementById("rapor").value,
     mapelHindar: document.getElementById("mapelHindar").value.trim(),
+    mapelSuka,
     yakin: document.getElementById("yakin").value,
     harapanOrtu: document.getElementById("harapanOrtu").value,
+    jurusanOrtu: document.getElementById("jurusanOrtu").value.trim(),
     beasiswa: document.getElementById("beasiswa").value,
     kesehatan: document.getElementById("kesehatan").value.trim() || "Tidak ada",
-    minat, bakat, hol, kar, tal, bakat34,
+    rencanaBiaya,
+    rencanaLulus: document.querySelector('input[name="rencanaLulus"]:checked')?.value || "",
+    rencanaLainnya: document.getElementById("rencanaLainnya").value.trim(),
+    univ1: document.getElementById("univ1").value.trim(),
+    prodi1: document.getElementById("prodi1").value.trim(),
+    univ2: document.getElementById("univ2").value.trim(),
+    prodi2: document.getElementById("prodi2").value.trim(),
+    jalurTes,
+    jalurTesLain: document.getElementById("jalurTesLain").value.trim(),
+    minat, bakat, hol, kar, tal, dimensi, situasi, bakat34,
     avgK: Number(avgK.toFixed(2)),
     matrixCode: `P${pCode}-T${tCode}-K${kCode}`,
     topMinat: topMinat.label,
@@ -739,7 +878,7 @@ function openReport(id) {
       </tr>
       <tr>
         <td style="background:#f0f7f4;"><strong>NISN / JK</strong></td><td>${r.nisn || "-"} / ${r.jk}</td>
-        <td style="background:#f0f7f4;"><strong>Tanggal Laporan</strong></td><td>${r.tanggal}</td>
+        <td style="background:#f0f7f4;"><strong>No. HP / WA</strong></td><td>${r.wa || "-"}</td>
       </tr>
       <tr>
         <td style="background:#f0f7f4;"><strong>Rata-rata Rapor</strong></td><td>${r.rapor || "-"}</td>
@@ -778,6 +917,18 @@ function openReport(id) {
       <strong>Catatan Kesehatan / Khusus:</strong> ${r.kesehatan} &nbsp;|&nbsp; <strong>Mapel Dihindari:</strong> ${r.mapelHindar || "-"} &nbsp;|&nbsp; <strong>Cita-cita Awal:</strong> ${r.citacita || "-"}
     </div>
 
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:0.82rem; margin-bottom:10px;">
+      <div style="border:1px solid #d1d5db; border-radius:5px; padding:8px 10px;">
+        <strong>Bagian B — 3 Mata Pelajaran Pilihan</strong><br>${(r.mapelSuka || []).join(", ") || "-"}<br>
+        <strong>Dimensi Kerja:</strong> ${(r.dimensi || []).join(" / ") || "-"}
+      </div>
+      <div style="border:1px solid #d1d5db; border-radius:5px; padding:8px 10px;">
+        <strong>Bagian J — Rencana Setelah Lulus</strong><br>${r.rencanaLulus || "-"}${r.rencanaLainnya ? " — "+r.rencanaLainnya : ""}<br>
+        <strong>Pilihan Kuliah:</strong> ${(r.univ1 || "-")} — ${(r.prodi1 || "-")}<br>
+        ${(r.univ2 || "-")} — ${(r.prodi2 || "-")}
+      </div>
+    </div>
+
     <div class="sig-grid">
       <div>Mengetahui,<br><strong>Orang Tua / Wali Siswa</strong><div class="sig-space"></div>(........................................)</div>
       <div>Mengetahui,<br><strong>Guru BK SMAS IT Darut Taqwa</strong><div class="sig-space"></div>(........................................)</div>
@@ -795,21 +946,27 @@ function exportExcel() {
   if (all.length === 0) { showToast("Belum ada data untuk diekspor."); return; }
 
   const headers = [
-    "No","Tanggal","Nama Lengkap","Kelas","NISN","JK","Usia","Cita-cita Awal","Rata-rata Rapor","Mapel Dihindari",
-    "Keyakinan Minat","Harapan Ortu","Butuh Beasiswa?","Catatan Kesehatan",
+    "No","Tanggal","Tanggal Isi","Nama Lengkap","Kelas","NISN","No. HP / WA","JK","Usia","Cita-cita Awal","Rata-rata Rapor","3 Mapel Pilihan","Mapel Dihindari",
+    "Keyakinan Minat","Harapan Ortu","Jurusan Arahan Ortu","Butuh Beasiswa?","Pertimbangan Biaya","Catatan Kesehatan",
     ...RUMPUN.map((x,i)=>`A${i+1}. ${x}`),
     ...KECERDASAN.map((x,i)=>`C${i+1}. ${x}`),
     ...HOLLAND.map((x,i)=>`D${i+1}. ${x.code} ${x.name}`),
+    ...DIMENSI.map((d,i)=>`D.2-${i+1}. ${d.name}`),
     ...KARIER.map((x,i)=>`E${i+1}. ${x}`),
+    ...SITUASI.map((s,i)=>`F${i+1}. ${s.q}`),
     "H. Kinerja (P)","H. Potensi (T)","H. K1 Literasi","H. K2 Kom Ide","H. K3 Tekno","H. K4 Mnj Diri","H. K5 Tim",
-    "Rata-rata K","Talent Matrix","Minat Utama","Bakat Utama","Kode Holland (3 Huruf)","Jalur Karier Utama","7 Bakat Utama"
+    "Rata-rata K","Talent Matrix","Minat Utama","Bakat Utama","Kode Holland (3 Huruf)","Jalur Karier Utama","7 Bakat Utama",
+    "Rencana Setelah Lulus","Rencana Lainnya","Universitas Pilihan 1","Prodi Pilihan 1","Universitas Pilihan 2","Prodi Pilihan 2","Jalur Tes","Jalur Tes Lain"
   ];
 
   const rows = all.map((r, i) => [
-    i+1, r.tanggal, r.nama, r.kelas, r.nisn, r.jk, r.usia, r.citacita, r.rapor, r.mapelHindar,
-    r.yakin, r.harapanOrtu, r.beasiswa, r.kesehatan,
-    ...r.minat, ...r.bakat, ...r.hol, ...r.kar, ...r.tal,
-    r.avgK, r.matrixCode, r.topMinat, r.topBakat, r.holCode3, r.topKar, r.bakat34.join("; ")
+    i+1, r.tanggal, r.tanggalIsi || "", r.nama, r.kelas, r.nisn, r.wa || "", r.jk, r.usia, r.citacita, r.rapor,
+    (r.mapelSuka || []).join("; "), r.mapelHindar,
+    r.yakin, r.harapanOrtu, r.jurusanOrtu || "", r.beasiswa, (r.rencanaBiaya || []).join("; "), r.kesehatan,
+    ...r.minat, ...r.bakat, ...r.hol, ...(r.dimensi || []), ...r.kar, ...(r.situasi || []), ...r.tal,
+    r.avgK, r.matrixCode, r.topMinat, r.topBakat, r.holCode3, r.topKar, r.bakat34.join("; "),
+    r.rencanaLulus || "", r.rencanaLainnya || "", r.univ1 || "", r.prodi1 || "", r.univ2 || "", r.prodi2 || "",
+    (r.jalurTes || []).join("; "), r.jalurTesLain || ""
   ]);
 
   const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
